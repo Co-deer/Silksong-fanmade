@@ -4,25 +4,22 @@ using UnityEngine;
 
 public class PenumAttack : MonoBehaviour
 {
-    public Transform Enemy;
-    [SerializeField] raycaster rayw;
-    [SerializeField] Hitpoints hp;
-    private Rigidbody rb;
-    
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Enemy"))
-        {
-            hp.ChangeHealth(-2);
-            rayw.Raywizard();
+    public float speed = 5.0f;
+
+    public void Update() {
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        RaycastHit hit;
+       
+       
+        if (Input.GetMouseButton(0)) {
+            Physics.Raycast(ray, out hit);
+        
+            this.transform.LookAt(hit.point);
+            
+            
+            this.transform.Translate(Vector3.forward * Time.deltaTime * this.speed);
+            
         }
     }
 
-
-    // Update is called once per frame
-    void Update()
-    {
-        //mirar al player
-        transform.LookAt(Enemy);
-    }
 }
