@@ -29,7 +29,7 @@ public void Update()
 
         if (Vector3.Distance(transform.position, Player.position) <= MaxDist)
         {
-            maquinaDeEstados.ActivarEstado(maquinaDeEstados.EstadoAtaque);
+            maquinaDeEstados.ChangeState(maquinaDeEstados.EstadoAtaque);
              Debug.Log("estado de ataque activado");
              MoveSpeed = 0;
         }

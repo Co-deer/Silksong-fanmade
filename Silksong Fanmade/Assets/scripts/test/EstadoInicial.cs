@@ -21,7 +21,7 @@ public class EstadoInicial : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            maquinaDeEstados.ActivarEstado(
+            maquinaDeEstados.ChangeState(
                 maquinaDeEstados.EstadoPersecucion
             );
         }

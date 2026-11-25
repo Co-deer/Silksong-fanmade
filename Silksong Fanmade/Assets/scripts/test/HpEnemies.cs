@@ -8,6 +8,8 @@ public class HpEnemies : MonoBehaviour
     
     public delegate void HealthChangedHandler(object source, float oldHealth, float newHealth);
     public event HealthChangedHandler OnHealthChanged;
+
+    
     private void Start()
     {
         
@@ -25,7 +27,12 @@ public class HpEnemies : MonoBehaviour
     OnHealthChanged?.Invoke(this, oldHealth, currentHealth);
     if (currentHealth <= 0)
     {
+
+      StateOfTheGame.enemyKill();
+
       Destroy(this.gameObject);
+
+
     }
     
     }

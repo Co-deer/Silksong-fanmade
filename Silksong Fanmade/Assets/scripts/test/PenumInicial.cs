@@ -16,13 +16,13 @@ public class PenumInicial : MonoBehaviour
     {
         
     }
+
+    
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            maquinaDeEstados.ActivarEstado(
-                maquinaDeEstados.EstadoPersecucion
-            );
+            maquinaDeEstados.ChangeState(maquinaDeEstados.EstadoPersecucion);
         }
     }
 }
