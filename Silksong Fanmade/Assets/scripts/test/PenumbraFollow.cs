@@ -12,11 +12,13 @@ public class PenumbraFollow : MonoBehaviour
     public float limiteDistancia;
     public int speed;
     public Rigidbody rb;
+    private MaquinaDeEstados maquinaDeEstados;
 // Use this for initialization
     void Start()
     {
         friend = GameObject.FindGameObjectWithTag("Player").transform;
         speedup();
+        maquinaDeEstados = GetComponent<MaquinaDeEstados>();
     }
 
 // Update is called once per frame
@@ -31,15 +33,18 @@ public class PenumbraFollow : MonoBehaviour
 
         distancia = Vector3.Distance(transform.position, friend.position);
 
+        
+    
         if (distancia > limiteDistancia)
-    {
-
+        {
+            
+        
         rb.drag = 0;
         rb.AddRelativeForce(0, 0, movespeed);
 
-
-    }
-        else
+        }
+    
+      else
     {
         rb.drag = 2f;
     }
@@ -66,6 +71,26 @@ public class PenumbraFollow : MonoBehaviour
     public void speedup()
     {
     movespeed = speed;
+    }
+
+    public void walk()
+    {
+        
+
+        if (distancia > limiteDistancia)
+        {
+            
+        
+        rb.drag = 0;
+        rb.AddRelativeForce(0, 0, movespeed);
+
+        }
+    
+        else
+        {
+        rb.drag = 2f;
+        }
+
     }
 
     //el problemas es que nesecito que umbra cuando llegue a cierta disctancia siga a chapu

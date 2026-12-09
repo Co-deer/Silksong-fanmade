@@ -4,6 +4,9 @@ using System.Collections;
 public class MaquinaDeEstados : MonoBehaviour {
 
     
+    public Transform friend;
+    public float distancia;
+    public float limiteDistancia;
     public MonoBehaviour EstadoAtaque; 
 
     public MonoBehaviour EstadoPersecucion;
@@ -18,6 +21,8 @@ public class MaquinaDeEstados : MonoBehaviour {
 
     void Start () 
     {
+        friend = GameObject.FindGameObjectWithTag("Player").transform;
+        
         ChangeState(EstadoInicial);
 	}
 
@@ -42,6 +47,9 @@ public class MaquinaDeEstados : MonoBehaviour {
                 ChangeState(EstadoAtaque);
             }
         }
+
+
+        distancia = Vector3.Distance(transform.position, friend.position);
     }
 
 
