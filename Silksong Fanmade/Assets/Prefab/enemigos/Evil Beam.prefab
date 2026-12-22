@@ -23,7 +23,8 @@ GameObject:
   - component: {fileID: 7362375672638628009}
   - component: {fileID: 4015142749841212609}
   - component: {fileID: 5163901414482075706}
-  m_Layer: 0
+  - component: {fileID: 817109579631365062}
+  m_Layer: 7
   m_Name: Evil Beam
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -128,7 +129,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2621342191062839374}
-  m_Enabled: 0
+  m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
@@ -141,7 +142,7 @@ NavMeshAgent:
   m_AutoRepath: 1
   m_Height: 2
   m_BaseOffset: 1
-  m_WalkableMask: 4294967295
+  m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
 --- !u!54 &7065735199471734056
 Rigidbody:
@@ -177,7 +178,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2621342191062839374}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40779032eb756a04599870532496867e, type: 3}
   m_Name: 
@@ -193,11 +194,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2621342191062839374}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 167ae44b8bc1d594ebe1397be55cbc2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  friend: {fileID: 0}
+  distancia: 0
+  limiteDistancia: 0
   EstadoAtaque: {fileID: 1155351035000499374}
   EstadoPersecucion: {fileID: 1869134779894840180}
   EstadoInicial: {fileID: 7986119202177506735}
@@ -208,7 +212,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2621342191062839374}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2130dbb9830630e43b88b3c079d0e979, type: 3}
   m_Name: 
@@ -220,7 +224,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2621342191062839374}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7f1f1592bda0f634080d8213aefc24d9, type: 3}
   m_Name: 
@@ -309,6 +313,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 5
   currentHealth: 5
+--- !u!114 &817109579631365062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2621342191062839374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffd3c82063c32bb40a6b79014f8ba0cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackRange: 2
+  sightRange: 11.5
+  timeBetweenAttacks: 3
+  PlayerPos: {fileID: 0}
+  destinaciones:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  distnaceToFollowPath: 3.5
 --- !u!1 &3952248146426503029
 GameObject:
   m_ObjectHideFlags: 0

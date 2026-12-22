@@ -6,9 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: 66c6a46ca5a918841958b847978d3c71
+  - enabled: 1
     path: Assets/Scenes/Lobby.unity
     guid: 5d58555599053ae4dbad31ed491bbce9
   - enabled: 1
     path: Assets/Scenes/Habitacion.unity
     guid: 39f9f4626810f7647ab06f3210648e6d
+  - enabled: 1
+    path: Assets/Scenes/Game Over.unity
+    guid: 412f970e6ff82484cb925be6bb52427a
   m_configObjects: {}
