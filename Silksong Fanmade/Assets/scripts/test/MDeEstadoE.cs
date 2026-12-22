@@ -13,11 +13,13 @@ public class MDeEstadoE : MonoBehaviour
     public Transform PlayerPos;
 
 
-    public Transform[] destinaciones;
+    public Transform[] destinaciones ;
     public float distnaceToFollowPath = 2;
     private int i = 0;
 
     private bool isAttacking; //if the is currectly attacking
+
+    
 
     private void Start()
     {
@@ -47,7 +49,7 @@ public class MDeEstadoE : MonoBehaviour
         {
             thisEnemy.isStopped = true; //stop memeny for moving
             StartCoroutine(AttackPlayer()); //start attacking the player
-
+            
         }
     }
 
@@ -63,6 +65,8 @@ public class MDeEstadoE : MonoBehaviour
 
         yield return new WaitForSeconds(timeBetweenAttacks);
 
+        
+
         Debug.Log("Hurt Player");
 
         isAttacking = false;
@@ -71,6 +75,7 @@ public class MDeEstadoE : MonoBehaviour
 
     private void EnemyPath()
     {
+       
         thisEnemy.destination = destinaciones[i].position;
         if (Vector3.Distance(transform.position,destinaciones[i].position) <= distnaceToFollowPath)
         {
@@ -97,6 +102,7 @@ public class MDeEstadoE : MonoBehaviour
 
     }
 
+   
 
 
 }

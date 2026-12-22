@@ -20,11 +20,7 @@ public class ModoAtaque : MonoBehaviour
 
 
     // Update is called once per frame
-    void Update()
-    {
-        //mirar al player
-        transform.LookAt(Player);
-    }
+    
 
     
 
